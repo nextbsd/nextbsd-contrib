@@ -916,9 +916,38 @@ build_netdumpd() {
 # =============================================================================
 # driver
 # =============================================================================
+# =============================================================================
+# fortunes (nextbsd/nextbsd#831) — see src/fortunes/NEXTBSD.md
+# =============================================================================
+# The classic fortune files, for the fortune(6) that NextBSD-freebsd-compat
+# ships with FreeBSD's tips alone: with no "fortunes" file, plain `fortune`
+# finds nothing. Nothing is compiled for the target. Each file needs its
+# index, <file>.dat, which strfile(8) makes on a running system; a host tool
+# of this repo's own writes the same bytes here (src/fortunes/nextbsd-mkdat.c).
+build_fortunes() {
+    comp "fortunes [index, install]"
+    fresh_dirs fortunes
+    local dist="$SRC/fortunes/dist" d="$DESTDIR/usr/share/games/fortune" f name n=0
+    note "fortune-mod $(cat "$dist/ver.txt") fortune files"
+    cc -O1 -Wall -Wextra -o "$COMP_BUILD/nextbsd-mkdat" "$SRC/fortunes/nextbsd-mkdat.c"
+    mkdir -p "$d"
+    for f in "$dist"/datfiles/*; do
+        name=$(basename "$f")
+        "$COMP_BUILD/nextbsd-mkdat" "$f" "$COMP_BUILD/$name.dat"
+        install -m 0444 "$f" "$d/$name"
+        install -m 0444 "$COMP_BUILD/$name.dat" "$d/$name.dat"
+        n=$((n + 1))
+    done
+    note "$n fortune files, each with its index"
+    test -s "$d/fortunes" || fail "the fortunes file was not staged"
+    # 24-byte header, then one 8-byte offset per string and one for the end.
+    test "$(wc -c < "$d/fortunes.dat")" -gt 32 || fail "fortunes.dat has no strings"
+    return 0
+}
+
 # Add a component: write build_<name>() above (hyphens in the name become
 # underscores in the function) and append <name> here.
-COMPONENTS="sudo pico zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting libevent tmux netdumpd pkg"
+COMPONENTS="sudo pico zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting libevent tmux netdumpd fortunes pkg"
 
 if [ $# -gt 0 ]; then
     for c in "$@"; do

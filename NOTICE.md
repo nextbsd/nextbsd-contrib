@@ -9,6 +9,7 @@ and does not relicense anything.
 
 The top-level **`LICENSE` (BSD 2-Clause)** covers only what this repo authors:
 `build-contrib.sh`, the `nextbsd-trim.sh` scripts, `NEXTBSD.md` notes,
+`src/fortunes/nextbsd-mkdat.c`,
 `scripts/`, `.claude/skills/`, `.github/workflows/`, this `NOTICE.md` and
 `README.md`.
 
@@ -23,4 +24,5 @@ The top-level **`LICENSE` (BSD 2-Clause)** covers only what this repo authors:
 | `libevent` | libevent release tarball (GitHub `release-2.1.13-stable`), trimmed to libevent_core; linked statically into tmux, not installed | 2.1.13-stable | BSD 3-Clause (`src/libevent/dist/LICENSE`). That file also lists `arc4random.c` under an ISC-style ("OpenBSD") licence and the Windows timer code in `evutil_time.c` under MIT; `include/event2/dns.h` states it is public domain |
 | `tmux` | tmux release tarball (GitHub `3.8`), minus fuzzers, docs and other-platform sources | 3.8 | ISC (`src/tmux/dist/COPYING`) |
 | `netdumpd` | markjdb/netdumpd (github.com/markjdb/netdumpd), commit `99dd0da99be7612b1feb52e4f71db308415e0259`, minus `etc/`, `client/` and `mktar` | 2023-10-27 snapshot (FreeBSD port `ftp/netdumpd` 20220406 plus SPDX headers) | BSD 2-Clause, in each file's header; upstream has no separate licence file. Copyright Sandvine Incorporated (2005–2011), Dell EMC (2016–2018), Mark Johnston (2018, `kerneldump_compat.h`) and, for `cap_dns.c` and `cap_dns.h` (from FreeBSD's libcasper), The FreeBSD Foundation (2012–2013) |
+| `fortunes` | shlomif/fortune-mod (github.com/shlomif/fortune-mod), tag `fortune-mod-3.26.1`: its regular fortune files only, without the offensive set and without its programs | 3.26.1 | BSD 4-Clause, University of California (`src/fortunes/dist/COPYING.txt`) |
 | `pkg` | freebsd/pkg, tag `2.8.4` (`e1d90eb706cbb4588bbd71bf205843b751c0be51`), minus libecc's test vectors; four NextBSD patches (`src/pkg/patches/`): pkg only from NextBSD, configuration in `/private/etc`, a `${MACHINE}` config variable, and packages not from NextBSD only under `/usr/local/` and `/var/` | 2.8.4 | BSD 2-Clause (`src/pkg/dist/COPYING`). Bundled under `src/pkg/dist/external/`, each with its own notice: sqlite (public domain), libucl, libder, linenoise (BSD 2-Clause), libfetch (BSD 3-Clause), uthash (BSD 1-Clause style), lua, picosat, yxml (MIT), blake2 (CC0 / OpenSSL / Apache-2.0, at the user's option), libecc (dual BSD 2-Clause / GPL-2.0, used under BSD) |
