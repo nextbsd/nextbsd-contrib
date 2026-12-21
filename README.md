@@ -106,8 +106,8 @@ only what NextBSD ships. The triple carries the FreeBSD release the sysroot's
 kernel and libc API come from, read from `__FreeBSD_version` in its
 `sys/param.h` (`x86_64-unknown-freebsd15.1` for 1501000), as the native
 compiler's default triple does. A NextBSD sysroot's `__FreeBSD_version` carries
-the NextBSD kernel major (2700000 for 27.0.0) on the same releng/15.1 API, so it
-keeps the `freebsd15.1` triple; a NextBSD major with no listed base release
+the NextBSD kernel major (2701000 for 27.1.0) on the releng/15.2 API, so it
+keeps the `freebsd15.2` triple (the beta branch: releng/15.1, `freebsd15.1`); a NextBSD major with no listed base release
 fails. clang derives `__FreeBSD__` from the triple (8 for a versionless one),
 and the build fails unless `__FreeBSD__` equals the triple's FreeBSD major. Configure checks that would execute a test program get
 their FreeBSD answers as cache variables; each component's `NEXTBSD.md` lists
