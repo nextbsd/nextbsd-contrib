@@ -50,7 +50,7 @@ BUILD="$ROOT/.build"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 # The target triple carries the FreeBSD release the sysroot's kernel and libc
-# API come from (x86_64-unknown-freebsd15.1), as the native compiler's default
+# API come from (x86_64-unknown-freebsd15.2), as the native compiler's default
 # triple does. clang derives __FreeBSD__ from it, and with no version it falls
 # back to 8: pkg compiles __FreeBSD__ in as OSMAJOR and warns "Major OS version
 # upgrade detected" on every run when it differs from the running system's ABI
@@ -63,13 +63,15 @@ case "$OSVERSION" in
 esac
 # A FreeBSD sysroot's triple release is its own __FreeBSD_version (1501000 ->
 # 15.1). A NextBSD sysroot's __FreeBSD_version carries the NextBSD kernel major
-# (2700000 for 27.0.0) but keeps the releng/15.1 kernel and libc API, so its
-# triple stays freebsd15.1 on purpose, and so does everything derived from it
+# (2701000 for 27.1.0) but keeps the releng/15.2 kernel and libc API, so its
+# triple stays freebsd15.2 on purpose, and so does everything derived from it
 # below: __FreeBSD__, pkg's OSMAJOR and INDEX-15 (FreeBSD's ports INDEX name).
-# Each NextBSD major names its base here; one that is not listed fails.
+# Each NextBSD major names its base here; one that is not listed fails. The
+# minor follows the branch's FreeBSD base: main (Continuous) is releng/15.2,
+# the beta branch keeps releng/15.1.
 SYS_MAJOR=$((OSVERSION / 100000))
 case "$SYS_MAJOR" in
-    27) OSMAJOR=15; OSMINOR=1 ;;           # NextBSD 27.x: releng/15.1
+    27) OSMAJOR=15; OSMINOR=2 ;;           # NextBSD 27.x on main: releng/15.2
     2[89]|[3-9][0-9])
         fail "sysroot __FreeBSD_version $OSVERSION is NextBSD major $SYS_MAJOR, which names no FreeBSD base release here" ;;
     *)  OSMAJOR=$SYS_MAJOR; OSMINOR=$((OSVERSION / 1000 % 100)) ;;
